@@ -38,6 +38,7 @@ function ExerciseForm({ exercise, onSubmit, onCancel }) {
 
   return (
     <form className="exercise-form" onSubmit={handleSubmit}>
+      {!isEditing && <h3 className="form-title">Add an exercise</h3>}
       <div className="field">
         <label htmlFor={'name-' + formId}>Exercise</label>
         <select id={'name-' + formId} value={name} onChange={(event) => setName(event.target.value)}>
