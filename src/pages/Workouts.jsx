@@ -1,46 +1,50 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import ExerciseForm from '../components/ExerciseForm/ExerciseForm'
 import ExerciseList from '../components/ExerciseList/ExerciseList'
 
-const STORAGE_KEY = 'fuellog-exercises'
-
-// Read saved exercises; fall back to an empty list if storage is empty or blocked
-function loadExercises() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    return Array.isArray(saved) ? saved : []
-  } catch {
-    return []
-  }
-}
-
-// Parent of the form and list: owns the exercise state and passes it down via props
+// Workouts is the parent component. It keeps the list of exercises in state
+// and passes the list and the functions that change it down to its children.
 function Workouts() {
-  const [exercises, setExercises] = useState(loadExercises)
+  const [exercises, setExercises] = useState([])
 
-  // Keep the list between visits
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(exercises))
-    } catch {
-      // Storage unavailable: the app still works for this session
+  // Add a new exercise to the end of the list
+  function addExercise(newExercise) {
+    const exercise = {
+      id: Date.now(),
+      name: newExercise.name,
+      day: newExercise.day,
+      sets: newExercise.sets,
+      reps: newExercise.reps,
+      done: false,
     }
-  }, [exercises])
-
-  function addExercise(values) {
-    setExercises((current) => [...current, { id: crypto.randomUUID(), done: false, ...values }])
+    setExercises([...exercises, exercise])
   }
 
+  // Keep every exercise except the one with this id
   function deleteExercise(id) {
-    setExercises((current) => current.filter((e) => e.id !== id))
+    setExercises(exercises.filter((exercise) => exercise.id !== id))
   }
 
-  function updateExercise(id, values) {
-    setExercises((current) => current.map((e) => (e.id === id ? { ...e, ...values } : e)))
+  // Replace the name, day, sets and reps of one exercise
+  function updateExercise(id, updated) {
+    const newList = exercises.map((exercise) => {
+      if (exercise.id === id) {
+        return { ...exercise, ...updated }
+      }
+      return exercise
+    })
+    setExercises(newList)
   }
 
+  // Flip one exercise between done and not done
   function toggleExercise(id) {
-    setExercises((current) => current.map((e) => (e.id === id ? { ...e, done: !e.done } : e)))
+    const newList = exercises.map((exercise) => {
+      if (exercise.id === id) {
+        return { ...exercise, done: !exercise.done }
+      }
+      return exercise
+    })
+    setExercises(newList)
   }
 
   return (
@@ -52,7 +56,6 @@ function Workouts() {
         onToggle={toggleExercise}
         onDelete={deleteExercise}
         onUpdate={updateExercise}
-        emptyMessage="No exercises yet. Add your first one above."
       />
     </section>
   )
