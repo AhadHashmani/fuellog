@@ -1,1 +1,17 @@
 /* ExerciseItem styles added in Milestone 2C */
+
+/* Small labels showing which muscles an exercise works */
+.exercise-muscles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.muscle-tag {
+  background: #e3f1e8;
+  color: #22603b;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
