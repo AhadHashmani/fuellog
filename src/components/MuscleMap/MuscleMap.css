@@ -1,0 +1,73 @@
+.muscle-map {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.muscle-map h3 {
+  margin: 0 0 0.5rem;
+}
+
+.muscle-figures {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.muscle-figures figure {
+  margin: 0;
+  width: 45%;
+  max-width: 150px;
+}
+
+.muscle-figures figcaption {
+  font-size: 0.85rem;
+  color: #5b6b62;
+}
+
+/* The gray body shape behind the muscles */
+.body {
+  fill: #e4e8e5;
+}
+
+/* Muscles start light gray, then change color */
+.muscle {
+  fill: #d0d6d2;
+  transition: fill 0.3s ease;
+}
+
+.muscle.planned {
+  fill: #f2c27b;
+}
+
+.muscle.worked {
+  fill: #2f7d4f;
+}
+
+.muscle-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.swatch.planned {
+  background: #f2c27b;
+}
+
+.swatch.worked {
+  background: #2f7d4f;
+}
