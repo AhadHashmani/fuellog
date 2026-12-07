@@ -3,36 +3,48 @@ import Button from '../Button/Button'
 import ExerciseForm from '../ExerciseForm/ExerciseForm'
 import './ExerciseItem.css'
 
-// One exercise row: check-off, edit (swaps to a form) and delete
+// One exercise in the list. It can be checked off, edited or deleted.
 function ExerciseItem({ exercise, onToggle, onDelete, onUpdate }) {
-  const [editing, setEditing] = useState(false)
+  const [isEditing, setIsEditing] = useState(false)
 
-  if (editing) {
+  function handleSave(updated) {
+    onUpdate(exercise.id, updated)
+    setIsEditing(false)
+  }
+
+  // While editing, show the form instead of the exercise text
+  if (isEditing) {
     return (
       <li className="exercise-item editing">
         <ExerciseForm
-          initial={exercise}
-          submitLabel="Save"
-          onCancel={() => setEditing(false)}
-          onSubmit={(values) => {
-            onUpdate(exercise.id, values)
-            setEditing(false)
-          }}
+          exercise={exercise}
+          onSubmit={handleSave}
+          onCancel={() => setIsEditing(false)}
         />
       </li>
     )
   }
 
   return (
-    <li className={`exercise-item ${exercise.done ? 'done' : ''}`}>
+    <li className={exercise.done ? 'exercise-item done' : 'exercise-item'}>
       <label className="exercise-check">
-        <input type="checkbox" checked={exercise.done} onChange={() => onToggle(exercise.id)} />
+        <input
+          type="checkbox"
+          checked={exercise.done}
+          onChange={() => onToggle(exercise.id)}
+        />
         <span className="exercise-name">{exercise.name}</span>
       </label>
-      <span className="exercise-detail">{exercise.sets} x {exercise.reps}</span>
+      <span className="exercise-detail">
+        {exercise.day}: {exercise.sets} sets x {exercise.reps} reps
+      </span>
       <div className="exercise-actions">
-        <Button variant="secondary" onClick={() => setEditing(true)} ariaLabel={`Edit ${exercise.name}`}>Edit</Button>
-        <Button variant="danger" onClick={() => onDelete(exercise.id)} ariaLabel={`Delete ${exercise.name}`}>Delete</Button>
+        <Button variant="secondary" onClick={() => setIsEditing(true)}>
+          Edit
+        </Button>
+        <Button variant="danger" onClick={() => onDelete(exercise.id)}>
+          Delete
+        </Button>
       </div>
     </li>
   )

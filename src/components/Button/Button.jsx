@@ -1,9 +1,9 @@
 import './Button.css'
 
-// Reusable button. variant: "primary" | "secondary" | "danger"
-function Button({ children, onClick, type = 'button', variant = 'primary', ariaLabel }) {
+// Reusable button. variant can be "primary", "secondary" or "danger".
+function Button({ children, onClick, type = 'button', variant = 'primary' }) {
   return (
-    <button type={type} className={`btn btn-${variant}`} onClick={onClick} aria-label={ariaLabel}>
+    <button type={type} className={'btn btn-' + variant} onClick={onClick}>
       {children}
     </button>
   )
