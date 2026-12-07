@@ -1,11 +1,12 @@
 import ExerciseItem from '../ExerciseItem/ExerciseItem'
 import './ExerciseList.css'
 
-// Renders the exercises, or an empty-state message when there are none
-function ExerciseList({ exercises, onToggle, onDelete, onUpdate, emptyMessage }) {
+// Shows every exercise, or a message when the list is empty
+function ExerciseList({ exercises, onToggle, onDelete, onUpdate }) {
   if (exercises.length === 0) {
-    return <p className="empty">{emptyMessage}</p>
+    return <p className="empty">No exercises yet. Add your first one above.</p>
   }
+
   return (
     <ul className="exercise-list">
       {exercises.map((exercise) => (
