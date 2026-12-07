@@ -1,0 +1,53 @@
+.page-intro {
+  color: #5b6b62;
+  margin-top: 0;
+}
+
+.day-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.day-filter label {
+  font-weight: 600;
+}
+
+.day-filter select {
+  font: inherit;
+  padding: 0.4rem;
+  border-radius: 8px;
+  border: 1px solid #d9e0db;
+}
+
+/* Mobile: list first, then the summary and body map underneath */
+.workouts-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.workouts-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Desktop: list on the left, summary and body map on the right */
+@media (min-width: 900px) {
+  .workouts-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .workouts-main {
+    flex: 3;
+  }
+
+  .workouts-side {
+    flex: 2;
+    position: sticky;
+    top: 1rem;
+  }
+}

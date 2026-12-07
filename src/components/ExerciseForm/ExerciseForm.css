@@ -1,1 +1,74 @@
-/* ExerciseForm styles added in Milestone 2C */
+/* Mobile first: fields stack in one column */
+.exercise-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  background: var(--color-surface);
+  padding: 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.field input,
+.field select {
+  font: inherit;
+  padding: 0.55rem;
+  background: #fff;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: transparent;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+/* Tablet: two columns */
+@media (min-width: 600px) {
+  .exercise-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Desktop: everything on one row */
+@media (min-width: 900px) {
+  .exercise-form {
+    grid-template-columns: 2fr 1.2fr 0.7fr 0.7fr auto;
+    align-items: start;
+  }
+
+  .form-actions {
+    padding-top: 1.6rem;
+  }
+}
+
+/* The title and error message stretch across every column */
+.form-title,
+.exercise-form .error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.form-title {
+  font-size: 1.05rem;
+}

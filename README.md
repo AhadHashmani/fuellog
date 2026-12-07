@@ -1,16 +1,36 @@
-# React + Vite
+# FuelLog
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+FuelLog is a workout and nutrition tracker built with React and React Router for the
+LaunchCode Software Development Unit 1 project.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Weekly workout plan:** add exercises with dropdowns for the exercise, day, sets and reps
+- **Edit, delete and check off** exercises, grouped by day
+- **Day filter** to show one day or the whole week
+- **Workout summary:** total exercises, sets, reps, and a progress bar
+- **Muscle map:** a front and back body diagram that highlights the muscle groups in your
+  plan (orange) and the ones you have finished (green)
+- Responsive layout with breakpoints at 600px and 900px
 
-## React Compiler
+Coming next: the Nutrition meal log (calories and protein).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it locally
 
-## Expanding the Oxlint configuration
+You need [Node.js](https://nodejs.org/) 18 or newer.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+git clone https://github.com/AhadHashmani/fuellog.git
+cd fuellog
+npm install
+npm run dev
+```
+
+Then open the link it prints (usually http://localhost:5173).
+
+## Built with
+
+- React
+- React Router
+- Vite (development server and build tool)
+- Plain CSS

@@ -1,57 +1,54 @@
 import { useState } from 'react'
 import Button from '../Button/Button'
 import { DAYS } from '../../data/days'
+import { EXERCISES, SET_OPTIONS, REP_OPTIONS } from '../../data/exercises'
 import './ExerciseForm.css'
 
 // Form for adding an exercise. When editing, `exercise` holds the current
-// values so the inputs start filled in.
+// values so the dropdowns start on them.
 function ExerciseForm({ exercise, onSubmit, onCancel }) {
-  // When there is no exercise we are adding a new one, so start with blanks
+  // When there is no exercise we are adding a new one, so use starting values
   const isEditing = exercise !== undefined
   const [name, setName] = useState(isEditing ? exercise.name : '')
   const [day, setDay] = useState(isEditing ? exercise.day : 'Monday')
-  const [sets, setSets] = useState(isEditing ? exercise.sets : '')
-  const [reps, setReps] = useState(isEditing ? exercise.reps : '')
+  const [sets, setSets] = useState(isEditing ? exercise.sets : 3)
+  const [reps, setReps] = useState(isEditing ? exercise.reps : 10)
   const [error, setError] = useState('')
 
-  // A unique id for each input so its label is connected to it
+  // A unique id for each dropdown so its label is connected to it
   const formId = isEditing ? exercise.id : 'new'
 
   function handleSubmit(event) {
     event.preventDefault()
 
-    // Check the inputs before saving
-    if (name.trim() === '') {
-      setError('Please enter an exercise name.')
-      return
-    }
-    if (sets < 1 || reps < 1) {
-      setError('Sets and reps must be at least 1.')
+    // The exercise dropdown starts on "Choose an exercise", so make sure one was picked
+    if (name === '') {
+      setError('Please choose an exercise.')
       return
     }
 
     setError('')
-    onSubmit({ name: name.trim(), day: day, sets: Number(sets), reps: Number(reps) })
+    onSubmit({ name: name, day: day, sets: Number(sets), reps: Number(reps) })
 
-    // Clear the inputs after adding a new exercise
+    // Reset the exercise after adding, but keep the day so adding several is quick
     if (!isEditing) {
       setName('')
-      setSets('')
-      setReps('')
     }
   }
 
   return (
     <form className="exercise-form" onSubmit={handleSubmit}>
+      {!isEditing && <h3 className="form-title">Add an exercise</h3>}
       <div className="field">
         <label htmlFor={'name-' + formId}>Exercise</label>
-        <input
-          id={'name-' + formId}
-          type="text"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          placeholder="Bench press"
-        />
+        <select id={'name-' + formId} value={name} onChange={(event) => setName(event.target.value)}>
+          <option value="">Choose an exercise</option>
+          {EXERCISES.map((item) => (
+            <option key={item.name} value={item.name}>
+              {item.name}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="field">
@@ -67,22 +64,24 @@ function ExerciseForm({ exercise, onSubmit, onCancel }) {
 
       <div className="field">
         <label htmlFor={'sets-' + formId}>Sets</label>
-        <input
-          id={'sets-' + formId}
-          type="number"
-          value={sets}
-          onChange={(event) => setSets(event.target.value)}
-        />
+        <select id={'sets-' + formId} value={sets} onChange={(event) => setSets(event.target.value)}>
+          {SET_OPTIONS.map((number) => (
+            <option key={number} value={number}>
+              {number}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="field">
         <label htmlFor={'reps-' + formId}>Reps</label>
-        <input
-          id={'reps-' + formId}
-          type="number"
-          value={reps}
-          onChange={(event) => setReps(event.target.value)}
-        />
+        <select id={'reps-' + formId} value={reps} onChange={(event) => setReps(event.target.value)}>
+          {REP_OPTIONS.map((number) => (
+            <option key={number} value={number}>
+              {number}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="form-actions">

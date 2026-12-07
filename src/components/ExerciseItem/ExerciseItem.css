@@ -1,1 +1,110 @@
-/* ExerciseItem styles added in Milestone 2C */
+/* Each exercise is a card. Mobile first: info on top, buttons underneath */
+.exercise-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--color-surface);
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--color-accent);
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exercise-item:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.exercise-item.editing {
+  border-left-color: var(--color-primary);
+  padding: 0;
+}
+
+.exercise-item.editing .exercise-form {
+  margin: 0;
+  box-shadow: none;
+}
+
+/* Checked-off exercises turn green and the name is crossed out */
+.exercise-item.done {
+  border-left-color: var(--color-primary);
+  background: #f3f8f4;
+}
+
+.exercise-item.done .exercise-name {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.exercise-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.exercise-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.exercise-check input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.exercise-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.exercise-detail {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  padding-left: 1.8rem;
+}
+
+/* Small labels showing which muscles an exercise works */
+.exercise-muscles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding-left: 1.8rem;
+}
+
+.muscle-tag {
+  background: #fdf1de;
+  color: #8a5a12;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.exercise-item.done .muscle-tag {
+  background: #e3f1e8;
+  color: var(--color-primary-dark);
+}
+
+.exercise-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.exercise-actions .btn {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+/* Tablet and up: info on the left, buttons on the right */
+@media (min-width: 600px) {
+  .exercise-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+}
