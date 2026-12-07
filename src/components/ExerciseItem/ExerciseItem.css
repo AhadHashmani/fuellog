@@ -1,1 +1,67 @@
-/* ExerciseItem styles added in Milestone 2C */
+/* Mobile first: content stacks */
+.exercise-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--color-surface);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--color-primary);
+  transition: opacity 0.2s ease;
+}
+
+.exercise-item.editing {
+  border-left-color: var(--color-accent);
+  padding: 0;
+}
+
+.exercise-item.editing .exercise-form {
+  margin: 0;
+  box-shadow: none;
+}
+
+.exercise-item.done {
+  opacity: 0.6;
+  border-left-color: var(--color-muted);
+}
+
+.exercise-item.done .exercise-name {
+  text-decoration: line-through;
+}
+
+.exercise-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  flex: 1;
+}
+
+.exercise-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-primary);
+}
+
+.exercise-name {
+  font-weight: 600;
+}
+
+.exercise-detail {
+  color: var(--color-muted);
+}
+
+.exercise-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Tablet and up: one row */
+@media (min-width: 600px) {
+  .exercise-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+}
