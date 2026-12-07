@@ -23,7 +23,9 @@ function ExerciseList({ exercises, selectedDay, onToggle, onDelete, onUpdate }) 
 
         return (
           <div key={day} className="exercise-day">
-            <h3 className="exercise-day-title">{day}</h3>
+            <h3 className="exercise-day-title">
+              {day} <span className="day-count">{dayExercises.length}</span>
+            </h3>
             <ul className="exercise-list">
               {dayExercises.map((exercise) => (
                 <ExerciseItem

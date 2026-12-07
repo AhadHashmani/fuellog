@@ -18,3 +18,15 @@
   flex-direction: column;
   gap: 0.5rem;
 }
+
+/* Little bubble showing how many exercises are on a day */
+.day-count {
+  display: inline-block;
+  background: #2f7d4f;
+  color: #fff;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  padding: 0 0.5rem;
+  margin-left: 0.25rem;
+  vertical-align: middle;
+}
